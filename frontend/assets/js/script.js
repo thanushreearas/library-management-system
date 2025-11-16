@@ -1,0 +1,1 @@
+document.getElementById('content').innerText = 'Welcome to the Library Management System';

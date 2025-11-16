@@ -1,0 +1,68 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>📚 Library Management System</h1>
+    <nav>
+      <button onclick="filterCategory('ALL')">All</button>
+      <button onclick="filterCategory('NEWSPAPER')">Newspapers</button>
+      <button onclick="filterCategory('MAGAZINE')">Magazines</button>
+      <button onclick="filterCategory('STORYBOOK')">Story Books</button>
+      <button onclick="filterCategory('NOVEL')">Novels</button>
+      <button onclick="filterCategory('FICTION')">Fiction</button>
+      <button onclick="filterCategory('AUTOBIOGRAPHY')">Autobiographies</button>
+      <button onclick="filterCategory('EDUCATION')">Education</button>
+    </nav>
+    </nav>
+  </header>
+
+  <main>
+    <div class="add-book-form">
+      <h3>Add New Book</h3>
+      <input type="text" id="title" placeholder="Book Title" />
+      <input type="text" id="author" placeholder="Author" />
+      <select id="category">
+        <option value="NEWSPAPER">Newspaper</option>
+        <option value="MAGAZINE">Magazine</option>
+        <option value="STORYBOOK">Story Book</option>
+        <option value="NOVEL">Novel</option>
+        <option value="FICTION">Fiction</option>
+        <option value="AUTOBIOGRAPHY">Autobiography</option>
+        <option value="EDUCATION">Education</option>
+      </select>
+      <button onclick="addBook()">Add Book</button>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search books..." onkeyup="searchBooks()" />
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Book ID</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Author</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>                                            
+      </thead>
+      <tbody id="book-table">
+      </tbody>
+    </table>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+

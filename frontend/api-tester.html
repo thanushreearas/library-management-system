@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library API Tester</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;     
+        }
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .api-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: linear-gradient(45deg, #3f51b5, #303f9f);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        .method {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        .get { background: #4CAF50; }
+        .post { background: #2196F3; }
+        .put { background: #FF9800; }
+        .delete { background: #f44336; }
+        
+        .endpoint-url {
+            background: #f5f5f5;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            margin: 5px 0;
+            border-left: 3px solid #3f51b5;
+        }
+        
+        input, select, button {
+            margin: 3px;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #3f51b5, #303f9f);
+            color: white;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+        }
+        button:hover {
+            background: linear-gradient(45deg, #303f9f, #1a237e);
+        }
+        
+        .test-btn { background: linear-gradient(45deg, #4CAF50, #45a049); }
+        .clear-btn { background: linear-gradient(45deg, #9E9E9E, #757575); }
+        
+        .response {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+        }
+        
+        .status-success { color: #4CAF50; font-weight: bold; }
+        .status-error { color: #f44336; font-weight: bold; }
+        
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Library Management API Tester</h1>
+        
+        <div class="api-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Test Parameters</th>
+                        <th>Actions</th>
+                        <th>Response</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- GET All Books -->
+                    <tr>
+                        <td><span class="method get">GET</span></td>
+                        <td>
+                            <div class="endpoint-url">GET /api/books</div>
+                            <small>Retrieve all books from library</small>
+                        </td>
+                        <td><em>No parameters required</em></td>
+                        <td>
+                            <button class="test-btn" onclick="getAllBooks()">🔍 Test</button>
+                            <button class="clear-btn" onclick="clearResponse('getAllResponse')">Clear</button>
+                        </td>
+                        <td><div id="getAllResponse" class="response"></div></td>
+                    </tr>
+                    
+                    <!-- GET Book by ID -->
+                    <tr>
+                        <td><span class="method get">GET</span></td>
+                        <td>
+                            <div class="endpoint-url">GET /api/books/{id}</div>
+                            <small>Get specific book by ID</small>
+                        </td>
+                        <td>
+                            <input type="number" id="getById" placeholder="Book ID" value="1" min="1" style="width: 80px;">
+                        </td>
+                        <td>
+                            <button class="test-btn" onclick="getBookById()">🔍 Get</button>
+                            <button class="clear-btn" onclick="clearResponse('getByIdResponse')">Clear</button>
+                        </td>
+                        <td><div id="getByIdResponse" class="response"></div></td>
+                    </tr>
+                    
+                    <!-- POST Add Book -->
+                    <tr>
+                        <td><span class="method post">POST</span></td>
+                        <td>
+                            <div class="endpoint-url">POST /api/books</div>
+                            <small>Add new book to library</small>
+                        </td>
+                        <td>
+                            <div class="input-group">
+                                <input type="text" id="postTitle" placeholder="Title" value="Sample Book">
+                                <input type="text" id="postAuthor" placeholder="Author" value="Sample Author">
+                                <select id="postCategory">
+                                    <option value="FICTION">Fiction</option>
+                                    <option value="NOVEL">Novel</option>
+                                    <option value="MAGAZINE">Magazine</option>
+                                    <option value="NEWSPAPER">Newspaper</option>
+                                    <option value="STORYBOOK">Story Book</option>
+                                    <option value="AUTOBIOGRAPHY">Autobiography</option>
+                                    <option value="EDUCATION">Education</option>
+                                </select>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="test-btn" onclick="addBook()">➕ Add</button>
+                            <button class="clear-btn" onclick="clearResponse('postResponse')">Clear</button>
+                        </td>
+                        <td><div id="postResponse" class="response"></div></td>
+                    </tr>
+                    
+                    <!-- PUT Update Book -->
+                    <tr>
+                        <td><span class="method put">PUT</span></td>
+                        <td>
+                            <div class="endpoint-url">PUT /api/books/{id}</div>
+                            <small>Update existing book</small>
+                        </td>
+                        <td>
+                            <div class="input-group">
+                                <input type="number" id="updateId" placeholder="ID" value="1" min="1" style="width: 60px;">
+                                <input type="text" id="updateTitle" placeholder="New Title" value="Updated Book">
+                                <input type="text" id="updateAuthor" placeholder="New Author" value="Updated Author">
+                                <select id="updateCategory">
+                                    <option value="FICTION">Fiction</option>
+                                    <option value="NOVEL">Novel</option>
+                                    <option value="MAGAZINE">Magazine</option>
+                                    <option value="NEWSPAPER">Newspaper</option>
+                                    <option value="STORYBOOK">Story Book</option>
+                                    <option value="AUTOBIOGRAPHY">Autobiography</option>
+                                    <option value="EDUCATION">Education</option>
+                                </select>
+                            </div>
+                        </td>
+                        <td>
+                            <button class="test-btn" onclick="updateBook()">✏️ Update</button>
+                            <button class="clear-btn" onclick="clearResponse('updateResponse')">Clear</button>
+                        </td>
+                        <td><div id="updateResponse" class="response"></div></td>
+                    </tr>
+                    
+                    <!-- DELETE Book -->
+                    <tr>
+                        <td><span class="method delete">DELETE</span></td>
+                        <td>
+                            <div class="endpoint-url">DELETE /api/books/{id}</div>
+                            <small>Remove book from library</small>
+                        </td>
+                        <td>
+                            <input type="number" id="deleteId" placeholder="Book ID" value="1" min="1" style="width: 80px;">
+                        </td>
+                        <td>
+                            <button class="test-btn" onclick="deleteBook()">🗑️ Delete</button>
+                            <button class="clear-btn" onclick="clearResponse('deleteResponse')">Clear</button>
+                        </td>
+                        <td><div id="deleteResponse" class="response"></div></td>
+                    </tr>
+
+                    <!-- GET Deleted Books -->
+                    <tr>
+                        <td><span class="method get">GET</span></td>
+                        <td>
+                            <div class="endpoint-url">GET /api/books/deleted</div>
+                            <small>Get all deleted books history</small>
+                        </td>
+                        <td><em>No parameters required</em></td>
+                        <td>
+                            <button class="test-btn" onclick="getDeletedBooks()">🗑️ Get Deleted</button>
+                            <button class="clear-btn" onclick="clearResponse('deletedResponse')">Clear</button>
+                        </td>
+                        <td><div id="deletedResponse" class="response"></div></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Set today's date as default (remove these lines)
+        // document.getElementById('issuedDate').value = new Date().toISOString().split('T')[0];
+        // document.getElementById('returnDate').value = new Date().toISOString().split('T')[0];
+
+        const baseUrl = 'http://localhost:8080/api';
+
+        async function makeRequest(url, method = 'GET', body = null) {
+            try {
+                const options = {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+                
+                if (body) {
+                    options.body = JSON.stringify(body);
+                }
+
+                const response = await fetch(url, options);
+                const data = await response.text();
+                
+                return {
+                    status: response.status,
+                    data: data,
+                    success: response.ok
+                };
+            } catch (error) {
+                return {
+                    status: 'ERROR',
+                    data: error.message,
+                    success: false
+                };
+            }
+        }
+
+        function formatResponse(result) {
+            const statusClass = result.success ? 'status-success' : 'status-error';
+            let formattedData = result.data;
+            
+            try {
+                const parsed = JSON.parse(result.data);
+                formattedData = JSON.stringify(parsed, null, 2);
+            } catch (e) {
+                // Keep original data if not JSON
+            }
+            
+            return `<span class="${statusClass}">Status: ${result.status}</span>\n\n${formattedData}`;
+        }
+
+        function clearResponse(elementId) {
+            document.getElementById(elementId).innerHTML = '';
+        }
+
+        async function getAllBooks() {
+            const result = await makeRequest(`${baseUrl}/books`);
+            document.getElementById('getAllResponse').innerHTML = formatResponse(result);
+        }
+
+        async function getBookById() {
+            const id = document.getElementById('getById').value;
+            const result = await makeRequest(`${baseUrl}/books/${id}`);
+            document.getElementById('getByIdResponse').innerHTML = formatResponse(result);
+        }
+
+        async function addBook() {
+            const book = {
+                title: document.getElementById('postTitle').value,
+                author: document.getElementById('postAuthor').value,
+                category: document.getElementById('postCategory').value,
+                issued: false
+            };
+            
+            const result = await makeRequest(`${baseUrl}/books`, 'POST', book);
+            document.getElementById('postResponse').innerHTML = formatResponse(result);
+        }
+
+        async function updateBook() {
+            const id = document.getElementById('updateId').value;
+            const book = {
+                title: document.getElementById('updateTitle').value,
+                author: document.getElementById('updateAuthor').value,
+                category: document.getElementById('updateCategory').value,
+                issued: false
+            };
+            
+            const result = await makeRequest(`${baseUrl}/books/${id}`, 'PUT', book);
+            document.getElementById('updateResponse').innerHTML = formatResponse(result);
+        }
+
+        async function deleteBook() {
+            const id = document.getElementById('deleteId').value;
+            const result = await makeRequest(`${baseUrl}/books/${id}`, 'DELETE');
+            document.getElementById('deleteResponse').innerHTML = formatResponse(result);
+        }
+
+        async function issueBook() {
+            const id = document.getElementById('issueId').value;
+            const issuedTo = document.getElementById('issuedTo').value;
+            const issuedDate = document.getElementById('issuedDate').value;
+            
+            const result = await makeRequest(`${baseUrl}/books/issue/${id}?issuedTo=${issuedTo}&issuedDate=${issuedDate}`, 'POST');
+            document.getElementById('issueResponse').innerHTML = formatResponse(result);
+        }
+
+        async function returnBook() {
+            const id = document.getElementById('returnId').value;
+            const returnDate = document.getElementById('returnDate').value;
+            const penalty = document.getElementById('penalty').value;
+            
+            const result = await makeRequest(`${baseUrl}/books/return/${id}?returnDate=${returnDate}&penalty=${penalty}`, 'POST');
+            document.getElementById('returnResponse').innerHTML = formatResponse(result);
+        }
+
+        async function getDeletedBooks() {
+            const result = await makeRequest(`${baseUrl}/books/deleted`);
+            
+            if (result.success) {
+                try {
+                    const deletedBooks = JSON.parse(result.data);
+                    let formattedOutput = `<span class="status-success">Status: ${result.status}</span>\n\n`;
+                    
+                    if (deletedBooks.length === 0) {
+                        formattedOutput += "No deleted books found.";
+                    } else {
+                        formattedOutput += `Found ${deletedBooks.length} deleted books:\n\n`;
+                        deletedBooks.forEach((book, index) => {
+                            formattedOutput += `${index + 1}. Book Details:\n`;
+                            formattedOutput += `   Original ID: ${book.originalId}\n`;
+                            formattedOutput += `   Title: ${book.title}\n`;
+                            formattedOutput += `   Author: ${book.author}\n`;
+                            formattedOutput += `   Category: ${book.category}\n`;
+                            formattedOutput += `   Deleted Date: ${book.deletedDate}\n`;
+                            formattedOutput += `   Deleted By: ${book.deletedBy}\n`;
+                            formattedOutput += `   ─────────────────────────────\n`;
+                        });
+                    }
+                    
+                    document.getElementById('deletedResponse').innerHTML = `<pre>${formattedOutput}</pre>`;
+                } catch (e) {
+                    document.getElementById('deletedResponse').innerHTML = formatResponse(result);
+                }
+            } else {
+                document.getElementById('deletedResponse').innerHTML = formatResponse(result);
+            }
+        }
+
+        async function clearAllData() {
+            if (confirm("⚠️ WARNING: This will delete ALL books and deleted books data. Are you sure?")) {
+                const result = await makeRequest(`${baseUrl}/books/clear-all`, 'POST');
+                document.getElementById('clearAllResponse').innerHTML = formatResponse(result);
+            }
+        }
+
+        async function addRandomBooks() {
+            const count = document.getElementById('randomCount').value || 10;
+            const result = await makeRequest(`${baseUrl}/books/add-random?count=${count}`, 'POST');
+            document.getElementById('randomResponse').innerHTML = formatResponse(result);
+        }
+    </script>
+</body>
+</html>
+
+
+
